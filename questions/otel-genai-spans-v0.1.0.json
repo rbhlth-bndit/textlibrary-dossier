@@ -1,0 +1,37 @@
+{
+  "dossier": "otel-genai-spans-v0-1-0",
+  "written": "2026-12-10",
+  "rule": "Written before the dossier. Each expected answer is anchored to the source, not to the summary.",
+  "questions": [
+    {
+      "id": 1,
+      "prompt": "What is the default value of the GenAI content-capture configuration, and what must an instrumentation do when it receives an unrecognized or invalid value?",
+      "expected": "The default is NO_CONTENT. An unrecognized or invalid value falls back to NO_CONTENT.",
+      "anchor": "sources/otel-genai-spans-v0.1.0.md#L562-L569"
+    },
+    {
+      "id": 2,
+      "prompt": "If the content-capture configuration is supplied through an environment variable, what exact name MUST it have?",
+      "expected": "OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT",
+      "anchor": "sources/otel-genai-spans-v0.1.0.md#L555-L556"
+    },
+    {
+      "id": 3,
+      "prompt": "Which attributes are explicitly NOT governed by the content-capture configuration, and why?",
+      "expected": "Attributes that provide schemas rather than user or model payload content, such as gen_ai.tool.definitions, are not governed by it.",
+      "anchor": "sources/otel-genai-spans-v0.1.0.md#L547-L547"
+    },
+    {
+      "id": 4,
+      "prompt": "When a user-defined external-upload hook is configured, must it wait for a positive sampling decision before being invoked?",
+      "expected": "No. When such a hook is supported and explicitly configured, instrumentations SHOULD invoke it regardless of the span sampling decision.",
+      "anchor": "sources/otel-genai-spans-v0.1.0.md#L579-L580"
+    },
+    {
+      "id": 5,
+      "prompt": "For the fetch_response operation, what SHOULD the span name be, and why is the response identifier left out of it?",
+      "expected": "The span name SHOULD be {gen_ai.operation.name}. The response identifier is high cardinality, so it is not included.",
+      "anchor": "sources/otel-genai-spans-v0.1.0.md#L62-L66"
+    }
+  ]
+}
