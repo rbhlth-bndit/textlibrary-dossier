@@ -3,7 +3,7 @@ id: otel-genai-spans-v0-1-0
 title: GenAI span conventions make prompt capture opt-in and fail closed
 class: spec-section
 domain: observability
-status: draft
+status: gold
 source:
   url: https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/d0e74ba6c48bcc4ded473b1828a8212f06b23753/docs/gen-ai/gen-ai-spans.md
   kind: spec
@@ -58,6 +58,10 @@ anchors:
     claim: The convention fixes the reference attributes but not where the bytes live.
     quote: "This convention does not prescribe the URI scheme, object layout, serialization format, retention policy, or access mechanism."
     locator: sources/otel-genai-spans-v0.1.0.md#L609-L611
+  - id: a10
+    claim: A fetch-response span is named for its operation, not its response identifier.
+    quote: "**Span name** SHOULD be `{gen_ai.operation.name}`."
+    locator: sources/otel-genai-spans-v0.1.0.md#L62-L66
 ---
 
 ## What this document decides
@@ -93,9 +97,9 @@ which is deliberate — sampling decides what to *keep as telemetry*, not whethe
 to hand the payload to a configured sink.
 
 Two span rules follow the same shape. A span covers the logical operation and
-its retries rather than each attempt [a8]. And high-cardinality identifiers do
-not enter the span name [a7], so a backend can group by operation without an
-unbounded name explosion.
+its retries rather than each attempt [a8]. Its name is the operation it performs
+and nothing else [a10], so high-cardinality identifiers stay out [a7] and a
+backend can group by operation without an unbounded name explosion.
 
 ## Reading
 

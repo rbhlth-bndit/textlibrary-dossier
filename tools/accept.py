@@ -242,7 +242,7 @@ def score(dossier_path: Path, answers_path: Path) -> list[Finding]:
     if correct < 4:
         findings.append(_err("SCORE", f"{correct}/5 correct; 4/5 is the floor"))
     else:
-        findings.append(Finding("PASS", "SCORE", f"{correct}/5 correct — Gold threshold met"))
+        findings.append(Finding("PASS", "SCORE", f"{correct}/5 correct - Gold threshold met"))
     return findings
 
 
