@@ -26,6 +26,7 @@ artifact.
 | `depends_on` | list | dossier ids this one presupposes |
 | `references` | list | external locators, each with a URL or a path |
 | `gaps` | list | what this dossier cannot establish; `[]` is allowed, absence is not |
+| `coverage` | map | **required for `release-notes`**: `{retained: n, total: m}`. `m` must equal the number of list entries counted in the snapshot |
 | `anchors` | list | non-empty; see below |
 
 ## Anchors
@@ -78,6 +79,36 @@ write it.
 
 A flat 2,500 is wrong for both ends: a release note padded to 2,500 is noise,
 and an RFC cut to 2,500 is a summary pretending to be a dossier.
+
+## Coverage and the cost of evidence
+
+Two dossiers, measured 2026-12-10:
+
+| | spans (`spec-section`) | changelog (`release-notes`) |
+|---|---|---|
+| source | 49,205 chars · ~12,302 est | 23,432 chars · ~5,858 est |
+| dossier | ~1,498 est | ~703 est |
+| compression | 8.2× | 8.3× |
+| anchors | 10 | 5 |
+| cost per anchor | ~265 chars ≈ **66 est** | ~265 chars ≈ **66 est** |
+| frontmatter share | 61% | 77% |
+| entries covered | — (section) | **5 of 76 (6.6%)** |
+
+Two laws follow, and they are the reason `coverage` exists.
+
+1. **An anchor costs ~66 estimated tokens and does not shrink.** Evidence is
+   priced per claim, not per byte. A dossier is roughly half evidence by weight.
+2. **A ceiling is a coverage budget.** At 800 tokens, five anchors leave ~250
+   words of prose — five facts about seventy-six entries.
+
+A dossier that answers every question you wrote about it is not therefore
+representative of its source. It is representative of the questions. Without a
+denominator, "v0.1.0" reads as complete when it is 6% of the release.
+
+So `release-notes` dossiers must declare `coverage: {retained, total}`, and
+`accept.py` counts `total` from the snapshot rather than accepting it. The number
+is not a quality score — 6% can be the right triage — it is the fact a reader
+needs to decide whether to open the source.
 
 ## The 4/5 gate
 

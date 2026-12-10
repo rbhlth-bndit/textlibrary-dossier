@@ -1,0 +1,50 @@
+{
+  "dossier": "otel-genai-changelog-v0-1-0",
+  "run": 1,
+  "protocol": {
+    "dossier_only": true,
+    "web": false,
+    "model": "opencode-go/deepseek-v4.1-flash (fresh subagent context)",
+    "note": "The grader received the dossier text and the five sampled questions, nothing else. Declared, not enforceable by this repository."
+  },
+  "history": [
+    {"run": 1, "score": "5/5", "failed": null, "reason": "All five sections sampled; all five answered from the dossier alone."}
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "prompt": "Which metric replaces gen_ai.client.operation.duration for inference operations?",
+      "expected": "gen_ai.client.inference.duration",
+      "answer": "gen_ai.client.inference.duration",
+      "correct": true
+    },
+    {
+      "id": 2,
+      "prompt": "What replaces gen_ai.output.messages[].finish_reason?",
+      "expected": "gen_ai.response.finish_reasons",
+      "answer": "gen_ai.response.finish_reasons",
+      "correct": true
+    },
+    {
+      "id": 3,
+      "prompt": "Which protocol gained client and server span conventions in this release?",
+      "expected": "A2A",
+      "answer": "A2A protocol",
+      "correct": true
+    },
+    {
+      "id": 4,
+      "prompt": "Which operation was added for agent planning and task decomposition?",
+      "expected": "plan",
+      "answer": "`plan` operation",
+      "correct": true
+    },
+    {
+      "id": 5,
+      "prompt": "When a provider reports both billed and consumed token counts, which counts should the usage attributes report?",
+      "expected": "The billed counts.",
+      "answer": "the billed counts",
+      "correct": true
+    }
+  ]
+}

@@ -222,6 +222,16 @@ def word_count(text: str) -> int:
     return len(text.split())
 
 
+def count_entries(text: str) -> int:
+    """Count top-level list items; a changelog entry is a line starting with '- '.
+
+    This is the denominator of a coverage claim: naive on purpose and visible on
+    purpose. If a release changes how it writes entries, its coverage arithmetic
+    changes with it, and that is something a reader should be able to see.
+    """
+    return sum(1 for line in text.splitlines() if line.startswith("- "))
+
+
 # --------------------------------------------------------------------------- #
 # anchors
 # --------------------------------------------------------------------------- #

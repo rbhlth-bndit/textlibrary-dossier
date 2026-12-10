@@ -28,6 +28,7 @@ from dossier_lib import (  # noqa: E402
     RESERVED_MARKERS,
     STATUSES,
     DossierError,
+    count_entries,
     estimate_tokens,
     normalise,
     parse_dossier,
@@ -184,6 +185,41 @@ def check(dossier_path: Path, root: Path | None = None) -> tuple[list[Finding], 
             f"({word_count(text)} words, {len(text)} chars)",
         ))
 
+    # ---- coverage (release-notes only) ------------------------------------
+    #
+    # A changelog dossier is a triage. Without a denominator, "v0.1.0" reads as
+    # complete when it may carry five of seventy-six entries. The denominator is
+    # counted from the snapshot, not taken on trust.
+    if klass == "release-notes":
+        cov = fm.get("coverage")
+        if not isinstance(cov, dict):
+            findings.append(_err(
+                "COVERAGE_MISSING",
+                "class release-notes requires coverage: {retained: n, total: m}",
+            ))
+        else:
+            declared_total = None
+            try:
+                declared_total = int(cov.get("total"))
+            except (TypeError, ValueError):
+                findings.append(_err("COVERAGE_TOTAL", f"coverage.total is not an integer: {cov.get('total')!r}"))
+            snap_path = root / snapshot_rel if snapshot_rel else None
+            if declared_total is not None and snap_path and snap_path.is_file():
+                actual_total = count_entries(snap_path.read_text(encoding="utf-8"))
+                if declared_total != actual_total:
+                    findings.append(_err(
+                        "COVERAGE_TOTAL",
+                        f"coverage.total={declared_total} but the snapshot has {actual_total} list entries",
+                    ))
+            try:
+                retained = int(cov.get("retained"))
+            except (TypeError, ValueError):
+                retained = None
+            if retained is None or retained < 1:
+                findings.append(_err("COVERAGE_RETAINED", f"coverage.retained is not a positive integer: {cov.get('retained')!r}"))
+            elif declared_total is not None and retained > declared_total:
+                findings.append(_err("COVERAGE_RETAINED", f"retained {retained} exceeds total {declared_total}"))
+
     # ---- supersession ledger ----------------------------------------------
     ledger_path = root / "ledger" / "supersedes.jsonl"
     try:
@@ -259,12 +295,23 @@ from three lines of text, and that is the point of the fixture.
 Unresolved: whether the fixture is representative. [UNVERIFIED]
 """
 
+RN_SRC = "- Added thing one\n- Added thing two\n- Added thing three\n"
+RN_ANCHORS = (
+    "  - id: a1\n"
+    "    claim: One added thing.\n"
+    '    quote: "- Added thing one"\n'
+    "    locator: sources/fixture.txt#L1-L1\n"
+)
+RN_BODY = "Added thing one [a1].\n"
+
 
 def _fixture(root: Path, *, body: str = GOOD_BODY, hash_ok: bool = True,
-             anchors: str | None = None, supersedes: str | None = None) -> Path:
+             anchors: str | None = None, supersedes: str | None = None,
+             klass: str = "spec-section", coverage: tuple[int, int] | None = None,
+             source_text: str = "ALPHA BETA GAMMA\nsecond line\nthird line\n") -> Path:
     snapshot = root / "sources" / "fixture.txt"
     snapshot.parent.mkdir(parents=True, exist_ok=True)
-    snapshot.write_text("ALPHA BETA GAMMA\nsecond line\nthird line\n", encoding="utf-8")
+    snapshot.write_text(source_text, encoding="utf-8")
     digest = sha256_file(snapshot) if hash_ok else "0" * 64
     anchors = anchors if anchors is not None else (
         "  - id: a1\n"
@@ -272,11 +319,14 @@ def _fixture(root: Path, *, body: str = GOOD_BODY, hash_ok: bool = True,
         '    quote: "ALPHA BETA GAMMA"\n'
         "    locator: sources/fixture.txt#L1-L2\n"
     )
+    cov_block = ""
+    if coverage is not None:
+        cov_block = f"coverage:\n  retained: {coverage[0]}\n  total: {coverage[1]}\n"
     text = (
         "---\n"
         "id: fixture-good\n"
         "title: Fixture dossier\n"
-        "class: spec-section\n"
+        f"class: {klass}\n"
         "domain: fixtures\n"
         "status: draft\n"
         "source:\n"
@@ -290,6 +340,7 @@ def _fixture(root: Path, *, body: str = GOOD_BODY, hash_ok: bool = True,
         "depends_on: []\n"
         "references: []\n"
         "gaps: []\n"
+        f"{cov_block}"
         "anchors:\n"
         f"{anchors}"
         "---\n\n"
@@ -334,6 +385,17 @@ def selftest() -> int:
         ("over-ceiling class fails", {"body": "word " * 4000 + "\n"}, {"TOKEN_CEILING"}, False),
         ("supersedes without ledger fails", {"supersedes": "fixture-prior"},
          {"SUPERSEDES_UNKNOWN", "LEDGER_MISSING"}, False),
+        ("release-notes without coverage fails",
+         {"klass": "release-notes", "source_text": RN_SRC, "anchors": RN_ANCHORS, "body": RN_BODY},
+         {"COVERAGE_MISSING"}, False),
+        ("coverage with a false denominator fails",
+         {"klass": "release-notes", "source_text": RN_SRC, "anchors": RN_ANCHORS,
+          "body": RN_BODY, "coverage": (2, 99)},
+         {"COVERAGE_TOTAL"}, False),
+        ("honest coverage passes",
+         {"klass": "release-notes", "source_text": RN_SRC, "anchors": RN_ANCHORS,
+          "body": RN_BODY, "coverage": (2, 3)},
+         None, True),
     ]
 
     passed = failed = 0
