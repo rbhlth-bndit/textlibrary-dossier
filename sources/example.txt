@@ -1,0 +1,3 @@
+﻿ALPHA BETA GAMMA
+second line of the fixture source
+third line
