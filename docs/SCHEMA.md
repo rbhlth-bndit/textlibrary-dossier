@@ -94,6 +94,11 @@ Two dossiers, measured 2026-12-10:
 | frontmatter share | 61% | 77% |
 | entries covered | — (section) | **5 of 76 (6.6%)** |
 
+The ratio is not a third law. Those two figures are observations of two sources that
+each needed about one ceiling of evidence; `docs/COMPRESSION.md` adds a third class
+that lands at 0.91×, and `tools/compression_law.py` fails if the corpus stops
+supporting that reading.
+
 Two laws follow, and they are the reason `coverage` exists.
 
 1. **An anchor costs ~66 estimated tokens and does not shrink.** Evidence is
