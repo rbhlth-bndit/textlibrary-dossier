@@ -64,6 +64,23 @@ breach is a fact rather than an opinion. The dossier's own class sets the
 ceiling; `spec-section` 2,200, `release-notes` 800, `rfc`/`paper` 2,500,
 `readme` 1,500.
 
+## Publishing
+
+`tools/render_site.py` writes `site/index.html`: one static page, both dossiers,
+each with its coverage bar and its anchor table beside the prose. No JavaScript,
+no external requests.
+
+To publish: enable GitHub Pages on `main` / root. The page is the artifact; the
+repository is the evidence.
+
+### Attribution
+
+The pinned sources are other people's work. `sources/otel-genai-spans-v0.1.0.md`
+and `sources/otel-genai-changelog-v0.1.0.md` are from
+`open-telemetry/semantic-conventions-genai` at commit `d0e74ba`, Apache-2.0.
+Each dossier records the URL, retrieval date and sha256 of the snapshot it
+quotes. The dossier text itself is the compiler's.
+
 ## Status
 
 `draft` → `gold` when `score` returns 4/5 or better. `gold` → `superseded` only
