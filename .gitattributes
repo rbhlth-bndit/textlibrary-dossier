@@ -6,3 +6,7 @@
 # conversion would silently invalidate every anchor that points at it.
 # This rule must come last: in gitattributes the final matching pattern wins.
 sources/** -text
+
+# Study snapshots are pinned the same way, for the same reason: a dossier in
+# research/ records their sha256, so a checkout must not convert their bytes.
+research/** -text

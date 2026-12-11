@@ -19,6 +19,8 @@ if not defined PY (
 "%PY%" tools\accept.py selftest || exit /b 1
 "%PY%" tools\accept.py check examples\good.md || exit /b 1
 "%PY%" tools\accept.py check examples\bad.md && exit /b 1
+"%PY%" tools\accept.py check research\textlibrary-readme-v1.md || exit /b 1
+"%PY%" tools\compression_law.py --check || exit /b 1
 "%PY%" tools\stale_check.py || exit /b 1
 
 echo verify: OK
