@@ -1,0 +1,51 @@
+{
+  "dossier": "otel-genai-changelog-v0-1-0",
+  "written": "2026-12-10",
+  "rule": "Sampled one question per changelog section, before the dossier was written. Tests whether a compressed artifact carries the release, not whether it repeats the compiler's favourite paragraph.",
+  "sections": {
+    "breaking changes": 20,
+    "deprecations": 2,
+    "new components": 1,
+    "enhancements": 30,
+    "bug fixes": 4,
+    "clarifications": 19,
+    "total_entries": 76
+  },
+  "questions": [
+    {
+      "id": 1,
+      "prompt": "Which metric replaces gen_ai.client.operation.duration for inference operations?",
+      "expected": "gen_ai.client.inference.duration",
+      "anchor": "sources/otel-genai-changelog-v0.1.0.md#L75-L84",
+      "section": "breaking changes"
+    },
+    {
+      "id": 2,
+      "prompt": "What replaces gen_ai.output.messages[].finish_reason?",
+      "expected": "gen_ai.response.finish_reasons",
+      "anchor": "sources/otel-genai-changelog-v0.1.0.md#L136-L138",
+      "section": "deprecations"
+    },
+    {
+      "id": 3,
+      "prompt": "Which protocol gained client and server span conventions in this release?",
+      "expected": "A2A",
+      "anchor": "sources/otel-genai-changelog-v0.1.0.md#L148-L152",
+      "section": "new components"
+    },
+    {
+      "id": 4,
+      "prompt": "Which operation was added for agent planning and task decomposition?",
+      "expected": "plan",
+      "anchor": "sources/otel-genai-changelog-v0.1.0.md#L156-L157",
+      "section": "enhancements"
+    },
+    {
+      "id": 5,
+      "prompt": "When a provider reports both billed and consumed token counts, which counts should the usage attributes report?",
+      "expected": "The billed counts.",
+      "anchor": "sources/otel-genai-changelog-v0.1.0.md#L311-L314",
+      "section": "clarifications"
+    }
+  ]
+}

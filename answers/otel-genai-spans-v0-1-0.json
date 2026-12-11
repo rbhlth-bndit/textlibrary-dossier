@@ -1,0 +1,51 @@
+{
+  "dossier": "otel-genai-spans-v0-1-0",
+  "run": 2,
+  "protocol": {
+    "dossier_only": true,
+    "web": false,
+    "model": "opencode-go/deepseek-v4.1-flash (fresh subagent context)",
+    "note": "The grader received the dossier text and the five questions, nothing else. Declared, not enforceable by this repository."
+  },
+  "history": [
+    {"run": 1, "score": "4/5", "failed": 5, "reason": "The dossier never stated the span name; the grader answered 'not stated'. Fixed by adding anchor a10."},
+    {"run": 2, "score": "5/5", "failed": null, "reason": "Same five questions, unchanged, against the corrected dossier."}
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "prompt": "What is the default value of the GenAI content-capture configuration, and what must an instrumentation do when it receives an unrecognized or invalid value?",
+      "expected": "NO_CONTENT is the default; an unrecognized or invalid value falls back to NO_CONTENT.",
+      "answer": "The default is NO_CONTENT — \"Do not capture content on spans or events. (Default)\" — and if an unrecognized or invalid value is provided, instrumentations SHOULD default to NO_CONTENT.",
+      "correct": true
+    },
+    {
+      "id": 2,
+      "prompt": "If the content-capture configuration is supplied through an environment variable, what exact name MUST it have?",
+      "expected": "OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT",
+      "answer": "OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT",
+      "correct": true
+    },
+    {
+      "id": 3,
+      "prompt": "Which attributes are explicitly NOT governed by the content-capture configuration, and why?",
+      "expected": "Schema-bearing attributes such as gen_ai.tool.definitions, because they carry schemas rather than payload content.",
+      "answer": "Attributes providing schemas rather than user/model payload content, with gen_ai.tool.definitions named as the example. The reason: a dormant tool schema is not user content, and conflating the two either over-redacts telemetry or leaks it.",
+      "correct": true
+    },
+    {
+      "id": 4,
+      "prompt": "When a user-defined external-upload hook is configured, must it wait for a positive sampling decision before being invoked?",
+      "expected": "No; it SHOULD be invoked regardless of the span sampling decision.",
+      "answer": "No. The document states that if such a hook is supported and explicitly configured, instrumentations SHOULD invoke it regardless of the span sampling decision — sampling decides what to keep as telemetry, not whether to hand the payload to a configured sink.",
+      "correct": true
+    },
+    {
+      "id": 5,
+      "prompt": "For the fetch_response operation, what SHOULD the span name be, and why is the response identifier left out of it?",
+      "expected": "{gen_ai.operation.name}; the response identifier is high cardinality.",
+      "answer": "The span name SHOULD be {gen_ai.operation.name}. The response identifier is left out because it is high cardinality, so including it would cause an unbounded name explosion; leaving it out lets a backend group by operation.",
+      "correct": true
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TextLibrary — dossier set</title>
+<style>
+  :root { --bg:#0e1116; --panel:#151a21; --line:#232a33; --text:#e6e9ee; --muted:#8b95a5; --accent:#7fb2ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:1180px; margin:0 auto; padding:48px 24px 96px; }
+  h1 { font-size:30px; margin:0 0 6px; letter-spacing:-.02em; }
+  .lede { color:var(--muted); max-width:62ch; margin-bottom:8px; }
+  section { border-top:1px solid var(--line); margin-top:44px; padding-top:28px; }
+  .head { display:flex; justify-content:space-between; gap:24px; align-items:baseline; }
+  h2 { font-size:21px; margin:0 0 6px; letter-spacing:-.01em; max-width:70ch; }
+  .meta { color:var(--muted); font-size:13px; display:flex; gap:14px; flex-wrap:wrap; }
+  .pill { border:1px solid currentColor; border-radius:999px; padding:0 8px; color:#59c17a; }
+  .size { color:var(--muted); white-space:nowrap; }
+  .cols { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:24px; margin-top:18px; }
+  @media (max-width:900px) { .cols { grid-template-columns:1fr; } }
+  pre { margin:0; white-space:pre-wrap; font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+         background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line);
+           border-radius:10px; overflow:hidden; font-size:13px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); }
+  tr:last-child td { border-bottom:none; }
+  .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; }
+  .muted { color:var(--muted); } .small { font-size:12px; }
+  .quote { max-width:34ch; }
+  h3 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 10px; }
+  .cov { position:relative; height:26px; background:var(--panel); border:1px solid var(--line);
+          border-radius:8px; margin-top:16px; overflow:hidden; }
+  .cov .bar { position:absolute; inset:0 auto 0 0; background:#1f3350; }
+  .cov span { position:relative; display:block; padding:3px 10px; font-size:12px; color:var(--muted); }
+  footer { margin-top:56px; color:var(--muted); font-size:12px; }
+</style>
+</head><body><div class="wrap">
+<h1>TextLibrary — dossier set</h1>
+<p class="lede">Each dossier compresses one pinned source into a decision-sized artifact. Every claim
+cites an anchor; every anchor quotes a committed snapshot by line range. Verified offline with
+<code>accept.py</code>; scored against held-out questions written before the dossier existed.</p>
+<p class="lede muted">Rendered 2026-12-11. Sources remain the property of their authors; each dossier
+names its source, retrieval date and sha256.</p>
+
+<section>
+  <div class="head">
+    <div>
+      <h2>v0.1.0 splits one operation metric into one metric per operation</h2>
+      <div class="meta">
+        <span class="pill">gold</span>
+        <span>release-notes</span>
+        <span>observability</span>
+        <span class="mono muted">otel-genai-changelog-v0-1-0</span>
+      </div>
+    </div>
+    <div class="size mono">703 est. tokens</div>
+  </div>
+  <div class="cov"><div class="bar" style="width:7%"></div><span>5 of 76 source entries carried (7%)</span></div>
+  <div class="cols">
+    <div class="prose"><pre>## What breaks
+
+The single operation-duration metric stops carrying inference work, which moves
+to its own histogram [a1]. A dashboard keyed on the old metric does not error; it
+goes quiet, which is worse.
+
+## What is added
+
+A2A gains client and server spans [a3]. Planning becomes its own operation [a4].
+
+## What changes meaning
+
+The per-message finish reason is deprecated in favour of a response-level array
+[a2]. Token usage means billed when a provider reports both [a5].
+
+## Coverage
+
+Five of 76 entries. The unrepresented 71 include most of the 20 breaking changes
+and all 30 enhancements. This file is a triage, not a changelog.</pre></div>
+    <div class="evidence">
+      <h3>Evidence</h3>
+      <table>
+        <thead><tr><th>id</th><th>claim</th><th>quoted source</th><th>locator</th></tr></thead>
+        <tbody><tr><td class="mono">a1</td><td>Inference operations left the shared operation-duration metric.</td><td class="mono quote">Inference operations are no longer reported on `gen_ai.client.operation.duration`; use `gen_ai.client.inference.duration` instead.</td><td class="mono muted">sources/otel-genai-changelog-v0.1.0.md#L75-L84</td></tr>
+<tr><td class="mono">a2</td><td>The per-message finish reason is deprecated for a response-level array.</td><td class="mono quote">Deprecate `gen_ai.output.messages[].finish_reason` in favor of `gen_ai.response.finish_reasons`.</td><td class="mono muted">sources/otel-genai-changelog-v0.1.0.md#L136-L138</td></tr>
+<tr><td class="mono">a3</td><td>A2A gained client and server span conventions.</td><td class="mono quote">Add A2A protocol semantic conventions for client and server spans</td><td class="mono muted">sources/otel-genai-changelog-v0.1.0.md#L148-L152</td></tr>
+<tr><td class="mono">a4</td><td>Agent planning became its own operation.</td><td class="mono quote">Add `plan` operation for GenAI agent planning/task decomposition spans.</td><td class="mono muted">sources/otel-genai-changelog-v0.1.0.md#L156-L157</td></tr>
+<tr><td class="mono">a5</td><td>Usage attributes report billed counts when both are available.</td><td class="mono quote">when a provider reports both billed and consumed token counts (for example, Cohere), `gen_ai.usage.input_tokens` and `gen_ai.usage.output_tokens` SHOULD report the billed counts.</td><td class="mono muted">sources/otel-genai-changelog-v0.1.0.md#L311-L314</td></tr></tbody>
+      </table>
+      <p class="muted small">Snapshot: <span class="mono">sources/otel-genai-changelog-v0.1.0.md</span><br>
+      sha256 <span class="mono">303625da59c3e88d…</span><br>
+      commit <span class="mono">d0e74ba6c48b…</span></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="head">
+    <div>
+      <h2>GenAI span conventions make prompt capture opt-in and fail closed</h2>
+      <div class="meta">
+        <span class="pill">gold</span>
+        <span>spec-section</span>
+        <span>observability</span>
+        <span class="mono muted">otel-genai-spans-v0-1-0</span>
+      </div>
+    </div>
+    <div class="size mono">1498 est. tokens</div>
+  </div>
+  
+  <div class="cols">
+    <div class="prose"><pre>## What this document decides
+
+Prompt text, model output, and system instructions are treated as sensitive and
+large, so the specification declines to collect them implicitly [a1]. The
+configuration that turns capture on has four values, and its default records
+nothing on either signal [a2]. An unrecognised value does not enable capture; it
+falls back to `NO_CONTENT` [a3]. That is a fail-closed default in the only place
+it matters — the moment an operator mistypes a variable.
+
+That variable is not a local convention. If the setting arrives through the
+environment it MUST be named `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT` [a4],
+which means two instrumentations can be configured by the same deployment
+without either of them inventing a name.
+
+## What the switch covers
+
+It governs payload content: input and output messages, system instructions,
+tool-call arguments and results, retrieval query text, prompt variables, and
+memory records. It does not govern attributes that carry schemas rather than
+data [a5] — `gen_ai.tool.definitions` is the named example. The distinction is
+usable: a dormant tool schema is not user content, and conflating the two either
+over-redacts telemetry or leaks it.
+
+## What the specification leaves to the implementer
+
+Where the bytes live, and how long, is out of scope by construction: the
+convention fixes the reference attributes but prescribes no URI scheme, object
+layout, serialisation, retention policy, or access mechanism [a9]. An upload hook
+that stores content elsewhere runs regardless of the sampling decision [a6],
+which is deliberate — sampling decides what to *keep as telemetry*, not whether
+to hand the payload to a configured sink.
+
+Two span rules follow the same shape. A span covers the logical operation and
+its retries rather than each attempt [a8]. Its name is the operation it performs
+and nothing else [a10], so high-cardinality identifiers stay out [a7] and a
+backend can group by operation without an unbounded name explosion.
+
+## Reading
+
+The document is a capture policy disguised as a telemetry convention. It decides
+what is sensitive, defaults the answer to &quot;don&#x27;t&quot;, and names the switch — then
+stops exactly where governance would begin. Nothing here records who approved a
+capture decision, or that one was made at all. [UNVERIFIED]</pre></div>
+    <div class="evidence">
+      <h3>Evidence</h3>
+      <table>
+        <thead><tr><th>id</th><th>claim</th><th>quoted source</th><th>locator</th></tr></thead>
+        <tbody><tr><td class="mono">a1</td><td>Content is not captured by default; capture is an explicit opt-in.</td><td class="mono quote">OpenTelemetry instrumentations SHOULD NOT capture them by default, but SHOULD provide an option for users to opt in.</td><td class="mono muted">sources/otel-genai-spans-v0.1.0.md#L477-L478</td></tr>
+<tr><td class="mono">a2</td><td>The default configuration value records no content on either signal.</td><td class="mono quote">Do not capture content on spans or events. (Default)</td><td class="mono muted">sources/otel-genai-spans-v0.1.0.md#L562-L562</td></tr>
+<tr><td class="mono">a3</td><td>An unrecognised configuration value falls back to no content.</td><td class="mono quote">If an unrecognized or invalid value is provided, instrumentations SHOULD default to `NO_CONTENT`.</td><td class="mono muted">sources/otel-genai-spans-v0.1.0.md#L569-L569</td></tr>
+<tr><td class="mono">a4</td><td>The environment variable name is fixed, not chosen by the implementer.</td><td class="mono quote">If this configuration is provided via an environment variable, the environment variable MUST be named `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT`.</td><td class="mono muted">sources/otel-genai-spans-v0.1.0.md#L555-L556</td></tr>
+<tr><td class="mono">a5</td><td>Schema-bearing attributes are excluded from the capture switch.</td><td class="mono quote">Attributes providing schemas rather than user/model payload content</td><td class="mono muted">sources/otel-genai-spans-v0.1.0.md#L547-L547</td></tr>
+<tr><td class="mono">a6</td><td>An external upload hook runs even when the span is not sampled.</td><td class="mono quote">If such a hook is supported and explicitly configured, instrumentations SHOULD invoke it regardless of the span sampling decision</td><td class="mono muted">sources/otel-genai-spans-v0.1.0.md#L579-L580</td></tr>
+<tr><td class="mono">a7</td><td>High-cardinality identifiers stay out of span names.</td><td class="mono quote">The response identifier is high cardinality, so it is not included in the span name.</td><td class="mono muted">sources/otel-genai-spans-v0.1.0.md#L64-L66</td></tr>
+<tr><td class="mono">a8</td><td>One span covers the logical operation including retries.</td><td class="mono quote">If a transient issue happened and the request was retried automatically, the corresponding span SHOULD cover the duration of the logical operation with all retries.</td><td class="mono muted">sources/otel-genai-spans-v0.1.0.md#L34-L36</td></tr>
+<tr><td class="mono">a9</td><td>The convention fixes the reference attributes but not where the bytes live.</td><td class="mono quote">This convention does not prescribe the URI scheme, object layout, serialization format, retention policy, or access mechanism.</td><td class="mono muted">sources/otel-genai-spans-v0.1.0.md#L609-L611</td></tr>
+<tr><td class="mono">a10</td><td>A fetch-response span is named for its operation, not its response identifier.</td><td class="mono quote">**Span name** SHOULD be `{gen_ai.operation.name}`.</td><td class="mono muted">sources/otel-genai-spans-v0.1.0.md#L62-L66</td></tr></tbody>
+      </table>
+      <p class="muted small">Snapshot: <span class="mono">sources/otel-genai-spans-v0.1.0.md</span><br>
+      sha256 <span class="mono">d5903bcc51af6458…</span><br>
+      commit <span class="mono">d0e74ba6c48b…</span></p>
+    </div>
+  </div>
+</section>
+<footer>Generated by tools/render_site.py — one file, no external requests.</footer>
+</div></body></html>
