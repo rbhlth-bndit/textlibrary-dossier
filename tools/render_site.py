@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dossier_lib import estimate_tokens, parse_dossier  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "site" / "index.html"
+OUT = ROOT / "index.html"
 
 
 def esc(s) -> str:

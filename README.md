@@ -66,9 +66,9 @@ ceiling; `spec-section` 2,200, `release-notes` 800, `rfc`/`paper` 2,500,
 
 ## Publishing
 
-`tools/render_site.py` writes `site/index.html`: one static page, both dossiers,
-each with its coverage bar and its anchor table beside the prose. No JavaScript,
-no external requests.
+`tools/render_site.py` writes `index.html` at the repository root: one static page,
+both dossiers, each with its coverage bar and its anchor table beside the prose.
+No JavaScript, no external requests.
 
 To publish: enable GitHub Pages on `main` / root. The page is the artifact; the
 repository is the evidence.
