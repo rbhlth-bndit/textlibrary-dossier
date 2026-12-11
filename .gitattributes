@@ -1,0 +1,7 @@
+# Pinned evidence must be byte-identical on every platform.
+# A snapshot's sha256 is recorded inside the dossier that quotes it; line-ending
+# conversion would silently invalidate every anchor that points at it.
+sources/** -text
+
+# Everything else may normalise.
+* text=auto
