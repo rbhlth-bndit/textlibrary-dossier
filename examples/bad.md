@@ -9,7 +9,7 @@ source:
   kind: spec
   retrieved: 2026-12-10
   snapshot: sources/example.txt
-  sha256: cfb6795f0ae31fcf8036904dc7e1ccdff6bea517d77d3b2591cf0dc332f92a33
+  sha256: df89f1cb5f07df19b89d7ca5405c15242571de9e6f162293a7b5e0e1ee28340e
 date_range: 2025-01-01..2025-01-03
 supersedes: null
 depends_on: []
