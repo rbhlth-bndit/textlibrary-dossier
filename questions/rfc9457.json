@@ -1,0 +1,12 @@
+{
+  "dossier": "rfc9457-problem-details",
+  "written": "2026-12-11",
+  "rule": "Written before the dossier, one question per section of the document.",
+  "questions": [
+    { "id": 1, "prompt": "Which earlier RFC does this document obsolete?", "expected": "RFC 7807.", "anchor": "sources/rfc9457.txt#L21-L21" },
+    { "id": 2, "prompt": "What media type is used when a problem detail object is serialized as JSON?", "expected": "application/problem+json.", "anchor": "sources/rfc9457.txt#L114-L114" },
+    { "id": 3, "prompt": "What is the assumed value of the type member when it is absent?", "expected": "about:blank.", "anchor": "sources/rfc9457.txt#L254-L255" },
+    { "id": 4, "prompt": "What must a consumer do when a member's value type does not match the specified type?", "expected": "Ignore that member and continue as if it had not been present.", "anchor": "sources/rfc9457.txt#L243-L245" },
+    { "id": 5, "prompt": "Is the status member authoritative, and what must a generator do with the real HTTP status?", "expected": "It is advisory; the generator MUST use the same status code in the actual HTTP response.", "anchor": "sources/rfc9457.txt#L298-L301" }
+  ]
+}
