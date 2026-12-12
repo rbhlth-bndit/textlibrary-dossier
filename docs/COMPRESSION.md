@@ -47,6 +47,7 @@ contaminated the set.
 <!-- measure:begin -->
 | dossier | class | source est | dossier est | ratio | ceiling fill | anchors | chars/anchor |
 |---|---|---|---|---|---|---|---|
+| rfc9457-problem-details | rfc | 8,526 | 776 | 10.99× | 0.310 | 5 | 621 |
 | otel-genai-changelog-v0-1-0 | release-notes | 5,858 | 703 | 8.33× | 0.879 | 5 | 562 |
 | otel-genai-spans-v0-1-0 | spec-section | 12,302 | 1,498 | 8.21× | 0.681 | 10 | 599 |
 | textlibrary-readme-v1 | readme | 894 | 984 | 0.91× | 0.656 | 6 | 656 |
